@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EMP001",
+    "cardUid": "0123456789",
+    "name": "Alex Johnson",
+    "department": "Engineering",
+    "active": true
+  },
+  {
+    "id": "EMP002",
+    "cardUid": "9876543210",
+    "name": "Priya Sharma",
+    "department": "Operations",
+    "active": true
+  },
+  {
+    "id": "EMP003",
+    "cardUid": "5555666677",
+    "name": "Morgan Lee",
+    "department": "Finance",
+    "active": false
+  }
+]

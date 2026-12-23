@@ -1,6 +1,6 @@
-# Attendance Tracker — Implementation Plan
+# CybLogger — Implementation Plan
 
-> **Goal:** Convert this Vite + React toy into a production attendance system with two faces:
+> **Goal:** Convert CybLogger from a Vite + React prototype into a production attendance system with two faces:
 > 1. **Admin Panel (web)** — manage employees, devices, shifts, and attendance reports.
 > 2. **Punch App (PWA)** — turns an old Android device into a wall-mounted punch clock using RFID/NFC cards (fingerprint in a later phase).
 >
@@ -30,11 +30,11 @@
 | `src/pages/MainPage.jsx` | Kiosk-ish page: live clock + one text input | **Becomes the kiosk Idle screen** |
 | `src/App.jsx`, `src/main.jsx` | Boilerplate root | Replaced by per-app entry points |
 | `src/index.css`, `src/App.css` | Vite default dark-theme CSS, fights any design | **Delete**; replace with Tailwind base |
-| `src/testdb/employee.json` | Empty placeholder | **Delete**; replaced by `prisma/seed.ts` |
+| `src/testdb/employee.json` | Local test employee data | Use as the fallback when Firebase credentials are absent |
 | `src/assets/react.svg`, `public/vite.svg` | Vite branding | Delete / replace with app icon |
 | `src/lib/firebase.js` | Optional, env-gated Firebase bootstrap (lazy-loaded) | **Keep** — inert until configured |
 | `.env.example` | Firebase + local env template | **Keep**; copy to `.env.local` |
-| `index.html` | Title "Vite + React" | Update title, manifest link, theme color |
+| `index.html` | Title "CybLogger" | Update manifest link and theme color |
 | `README.md` | Vite boilerplate | Rewrite when structure lands |
 
 **Two immediate gotchas found in the code:**
@@ -69,7 +69,7 @@
 Convert to a **pnpm workspace monorepo**. The API is deployed separately from the two SPAs, so separate packages are worth the small setup cost.
 
 ```
-attendance-tracker/
+cyblogger/
 ├─ package.json                 # workspace root, scripts
 ├─ pnpm-workspace.yaml
 ├─ apps/
